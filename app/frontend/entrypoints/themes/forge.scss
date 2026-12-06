@@ -1,0 +1,73 @@
+// Forge: warm workshop UI (Inter, maker orange, soft cards)
+
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+
+$primary: #E8590C;
+$secondary: #5B6470;
+$success: #2B8A3E;
+$info: #1971C2;
+$warning: #F08C00;
+$danger: #E03131;
+$body-bg: #F7F6F3;
+$body-color: #212429;
+$border-color: #E3E1DA;
+$link-color: #D9480F;
+$link-hover-color: #A61E00;
+$border-radius: 0.75rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1rem;
+$font-family-sans-serif: "Inter Variable", Inter, system-ui,
+  -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: "JetBrains Mono Variable", ui-monospace,
+  SFMono-Regular, Menlo, monospace;
+$headings-font-weight: 600;
+$btn-border-radius: 0.6rem;
+$card-border-color: #E3E1DA;
+$box-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05),
+  0 1px 3px rgba(16, 24, 40, 0.06);
+
+@import '~/stylesheets/application';
+
+// Forge overrides
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  letter-spacing: -0.01em;
+}
+
+.card {
+  box-shadow: $box-shadow-sm;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(16, 24, 40, 0.08),
+    0 2px 4px rgba(16, 24, 40, 0.06);
+}
+
+.badge {
+  border-radius: 50rem;
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(232, 89, 12, 0.35);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
+}

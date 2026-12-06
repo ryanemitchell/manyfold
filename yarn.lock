@@ -858,6 +858,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@fontsource-variable/inter@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/inter@npm:5.3.1"
+  checksum: 10/7c55685128aaec40d2ea21e64c499f20cada03670fd1e110bae41f1cfdcb7e12c63991ad69bf95a40162cbb94c3ea04d0dfd5a25f9437f58f9d2661f71bd3490
+  languageName: node
+  linkType: hard
+
+"@fontsource-variable/jetbrains-mono@npm:^5.3.1":
+  version: 5.3.1
+  resolution: "@fontsource-variable/jetbrains-mono@npm:5.3.1"
+  checksum: 10/0b15e3b04dd4b5da9c750b1f42104024775c1d287fdeca1a29bedfb1a69e09f0f6df2380b7c6ba5e87c9d32ad0d149af896302333dc8339f26d952ab49eedce6
+  languageName: node
+  linkType: hard
+
 "@hotwired/stimulus@npm:^3.2.2":
   version: 3.2.2
   resolution: "@hotwired/stimulus@npm:3.2.2"
@@ -4148,6 +4162,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "manyfold@workspace:."
   dependencies:
+    "@fontsource-variable/inter": "npm:^5.3.1"
+    "@fontsource-variable/jetbrains-mono": "npm:^5.3.1"
     "@hotwired/stimulus": "npm:^3.2.2"
     "@hotwired/turbo-rails": "npm:^8.0.23"
     "@infinizhen/rpg-awesome-continued": "npm:^1.0.6"

@@ -117,6 +117,7 @@ class SiteSettings < RailsSettings::Base
     "darkly",
     "default",
     "flatly",
+    "forge",
     "journal",
     "litera",
     "lumen",
