@@ -110,6 +110,7 @@ class SiteSettings < RailsSettings::Base
   end
 
   AVAILABLE_THEMES = [
+    "alpine",
     "brite",
     "cerulean",
     "cosmo",
@@ -118,11 +119,13 @@ class SiteSettings < RailsSettings::Base
     "default",
     "flatly",
     "forge",
+    "graphite",
     "journal",
     "litera",
     "lumen",
     "materia",
     "minty",
+    "mono",
     "pulse",
     "quartz",
     "sandstone",

@@ -1,0 +1,72 @@
+// Graphite — deliberate dark theme: deep charcoal surfaces, warm amber accent.
+@import '@fontsource-variable/inter/index.css';
+@import '@fontsource-variable/jetbrains-mono/index.css';
+
+$primary: #F5A524;
+$secondary: #9AA3AF;
+$success: #3FB68B;
+$info: #6CB2D6;
+$warning: #E8B34B;
+$danger: #E5604F;
+$body-bg: #16181D;
+$body-color: #E8EAED;
+$border-color: #2A2E36;
+$link-color: #FFB84D;
+$link-hover-color: #FFCF87;
+$border-radius: 0.75rem;
+$border-radius-sm: 0.5rem;
+$border-radius-lg: 1rem;
+$font-family-sans-serif: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$font-family-monospace: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+$headings-font-weight: 600;
+$btn-border-radius: 0.6rem;
+$card-bg: #1E2126;
+$card-border-color: #2A2E36;
+$box-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.35);
+$input-bg: #1E2126;
+$dropdown-bg: #1E2126;
+$modal-content-bg: #1E2126;
+$list-group-bg: #1E2126;
+
+@import '~/stylesheets/application';
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  letter-spacing: -0.01em;
+}
+
+// Ink header: near-black bar, amber only in interactive states
+#main-navbar {
+  background-color: #101216 !important;
+  border-bottom: 1px solid #2A2E36;
+  box-shadow: none;
+}
+
+.card {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.35);
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5), 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.badge {
+  border-radius: 50rem;
+  font-weight: 500;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(245, 165, 36, 0.45);
+  outline-offset: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card { transition: none; }
+  .card:hover { transform: none; }
+}
