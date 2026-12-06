@@ -17,6 +17,7 @@
   </head>
 
   <body class="<%= "#{SiteSettings.validated_theme}-theme" %>" data-controller="tour" data-tour-save-path-value="<%= user_registration_path(format: :json) %>">
+    <div style="background:#7a1f1f;color:#fff;text-align:center;padding:4px 8px;font-size:0.85rem;">DEV FORK — ryanemitchell/manyfold — not production</div>
     <%= skip_link "content", t(".skip_to_content") %>
     <%= render "application/navbar" %>
     <main class="container-fluid" id="content">
