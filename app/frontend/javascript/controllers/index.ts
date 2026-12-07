@@ -18,6 +18,7 @@ import ModelSelectController from './model_select_controller'
 import ObfuscatedTextController from './obfuscated_text_controller'
 import ParsePreviewController from './parse_preview_controller'
 import RendererController from './renderer_controller'
+import SearchPaletteController from './search_palette_controller'
 import SearchableSelectController from './searchable_select_controller'
 import StorageServiceController from './storage_service_controller'
 import TagInputController from './tag_input_controller'
@@ -39,6 +40,7 @@ application.register('model-select', ModelSelectController)
 application.register('obfuscated-text', ObfuscatedTextController)
 application.register('parse-preview', ParsePreviewController)
 application.register('renderer', RendererController)
+application.register('search-palette', SearchPaletteController)
 application.register('searchable-select', SearchableSelectController)
 application.register('storage-service', StorageServiceController)
 application.register('tag-input', TagInputController)

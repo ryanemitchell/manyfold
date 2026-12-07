@@ -485,6 +485,12 @@ en:
       social: Social
       upload: Upload models
     search_error: Error in search syntax. Please check and try again!
+    search_palette:
+      empty: No models, collections or creators match.
+      hint: Type to search models, collections and creators.
+      placeholder: Search models, collections, creators…
+      search_all: Search all models for “%{query}”
+      title: Quick search
     sidebar:
       close: Close navigation
     tag_list:

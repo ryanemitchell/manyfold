@@ -1,0 +1,36 @@
+<%# Cmd+K / Ctrl+K quick search. Opened by the hotkey or by any button with data-bs-target="#search-palette". %>
+<%= content_tag :div, class: "modal", id: "search-palette", tabindex: "-1",
+      aria: {labelledby: "search-palette-label"},
+      data: {
+        controller: "search-palette",
+        action: "keydown@document->search-palette#hotkey turbo:before-cache@document->search-palette#close",
+        search_palette_index_value: search_palette_index.to_json,
+        search_palette_search_url_value: models_path,
+        search_palette_labels_value: {
+          models: Model.model_name.human(count: 100),
+          collections: Collection.model_name.human(count: 100),
+          creators: Creator.model_name.human(count: 100),
+          search_all: t(".search_all", query: "%{query}"),
+          empty: t(".empty"),
+          hint: t(".hint")
+        }.to_json
+      } do %>
+  <div class="modal-dialog modal-dialog-scrollable search-palette-dialog">
+    <div class="modal-content">
+      <div class="modal-header p-2">
+        <h2 class="visually-hidden" id="search-palette-label"><%= t(".title") %></h2>
+        <%= Icon(icon: "search") %>
+        <input type="search" class="form-control border-0 shadow-none ms-1"
+          placeholder="<%= t(".placeholder") %>" aria-label="<%= t(".title") %>"
+          autocomplete="off" spellcheck="false" role="combobox"
+          aria-expanded="true" aria-controls="search-palette-results" aria-autocomplete="list"
+          data-search-palette-target="input"
+          data-action="input->search-palette#filter keydown->search-palette#navigate">
+        <kbd class="small ms-2 d-none d-md-inline">Esc</kbd>
+      </div>
+      <div class="modal-body p-2">
+        <div id="search-palette-results" role="listbox" aria-label="<%= t(".title") %>" data-search-palette-target="results"></div>
+      </div>
+    </div>
+  </div>
+<% end %>

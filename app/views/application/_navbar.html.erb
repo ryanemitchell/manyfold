@@ -13,7 +13,7 @@
     <div class="d-flex align-items-center flex-wrap gap-1 ms-auto" id="navbar-actions">
       <ul class="navbar-nav flex-row align-items-center gap-1" role="presentation">
         <li class="nav-item" role="presentation">
-          <button type="button" id="nav-search-button" class="btn btn-light btn-sm" aria-label="<%= translate ".search" %>">
+          <button type="button" id="nav-search-button" class="btn btn-light btn-sm" aria-label="<%= translate ".search" %>" aria-haspopup="dialog" data-bs-toggle="modal" data-bs-target="#search-palette">
             <%= Icon(icon: "search") %>
             <span class="d-none d-sm-inline"><%= translate ".search" %></span>
             <kbd class="d-none d-xl-inline small ms-1">⌘K</kbd>
