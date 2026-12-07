@@ -601,6 +601,19 @@ en:
     path_template_preview:
       description: The table below shows some of the inferred metadata for folders in this library, based on the template above.
       path: Path
+    print_profile_card:
+      filament: Filament
+      infill: Infill (%)
+      layer_height: Layer height (mm)
+      nozzle: Nozzle (mm)
+      plates: Plates
+      print_time: Print time
+      printer: Printer
+      profile: Profile
+      source: Source
+      source_link: Source page
+      title: Print profile
+      walls: Walls
     remixes_card:
       title: Remixed by
     search_help:

@@ -161,6 +161,8 @@
 
       <%= ListsCard(listable: @model) if policy(:list).show? %>
 
+      <%= PrintProfileCard(model: @model) %>
+
       <%= SourcesCard(model: @model) %>
       <%= RemixesCard(model: @model) %>
 
