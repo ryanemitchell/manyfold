@@ -36,4 +36,26 @@ RSpec.describe ModelsHelper do
       expect(helper.license_select_options(selected: "CC0-1.0")).to include('<option selected="selected" value="CC0-1.0">Creative Commons Zero</option>')
     end
   end
+
+  describe "license labels" do
+    it "uses the known label for the MakerWorld license" do
+      expect(helper.license_label("LicenseRef-Makerworld-Standard-Digital-File-License")).to eq "MakerWorld Standard Digital File License"
+    end
+
+    it "humanizes other LicenseRef ids" do
+      expect(helper.license_label("LicenseRef-printables-standard-license")).to eq "Printables Standard License"
+    end
+
+    it "passes SPDX ids through unchanged" do
+      expect(helper.license_label("CC-BY-4.0")).to eq "CC-BY-4.0"
+    end
+
+    it "is used as the fallback for untranslated licenses" do
+      expect(helper.t_license("LicenseRef-Makerworld-Standard-Digital-File-License")).to eq "MakerWorld Standard Digital File License"
+    end
+
+    it "still prefers existing translations" do
+      expect(helper.t_license("LicenseRef-Commercial")).to eq "Commercial; private use only"
+    end
+  end
 end

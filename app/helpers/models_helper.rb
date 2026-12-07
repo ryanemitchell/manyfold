@@ -57,6 +57,21 @@ module ModelsHelper
   end
 
   def t_license(license)
-    t("licenses.%{id}" % {id: license.delete(".")}, default: license)
+    t("licenses.%{id}" % {id: license.delete(".")}, default: license_label(license))
+  end
+
+  KNOWN_LICENSE_LABELS = {
+    "LicenseRef-Makerworld-Standard-Digital-File-License" => "MakerWorld Standard Digital File License"
+  }.freeze
+
+  # Friendly display label for a license id. Known custom ids use a fixed label,
+  # other "LicenseRef-" ids are humanized, and anything else (SPDX ids) is
+  # returned unchanged.
+  def license_label(license)
+    return license if license.blank?
+    return KNOWN_LICENSE_LABELS[license] if KNOWN_LICENSE_LABELS.key?(license)
+    return license unless license.start_with?("LicenseRef-")
+    label = license.delete_prefix("LicenseRef-").tr("-_", " ").squish
+    label.split(" ").map(&:upcase_first).join(" ").presence || license
   end
 end
