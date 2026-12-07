@@ -1,0 +1,29 @@
+<%# Mobile bottom navigation (below md). Search opens the quick search palette; Menu opens the sidebar offcanvas. %>
+<nav class="app-bottom-nav fixed-bottom d-md-none bg-body border-top" aria-label="<%= t(".label") %>">
+  <ul class="nav nav-justified flex-nowrap">
+    <li class="nav-item">
+      <%= link_to models_path, class: class_names("nav-link app-bottom-nav-link", active: current_page?(models_path)), aria: {current: (current_page?(models_path) ? "page" : nil)} do %>
+        <%= Icon(icon: "box") %>
+        <span><%= Model.model_name.human(count: 100) %></span>
+      <% end %>
+    </li>
+    <li class="nav-item">
+      <%= link_to collections_path, class: class_names("nav-link app-bottom-nav-link", active: current_page?(collections_path)), aria: {current: (current_page?(collections_path) ? "page" : nil)} do %>
+        <%= Icon(icon: "collection") %>
+        <span><%= Collection.model_name.human(count: 100) %></span>
+      <% end %>
+    </li>
+    <li class="nav-item">
+      <button type="button" class="nav-link app-bottom-nav-link" aria-haspopup="dialog" data-bs-toggle="modal" data-bs-target="#search-palette">
+        <%= Icon(icon: "search") %>
+        <span><%= t(".search") %></span>
+      </button>
+    </li>
+    <li class="nav-item">
+      <button type="button" class="nav-link app-bottom-nav-link" aria-controls="app-sidebar" data-bs-toggle="offcanvas" data-bs-target="#app-sidebar">
+        <%= Icon(icon: "list") %>
+        <span><%= t(".menu") %></span>
+      </button>
+    </li>
+  </ul>
+</nav>

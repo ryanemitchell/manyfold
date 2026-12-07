@@ -406,6 +406,10 @@ en:
       queued: Queued
       working: Working
   application:
+    bottom_nav:
+      label: Quick navigation
+      menu: Menu
+      search: Search
     caber_relation_fields:
       delete: Delete
       permissions:

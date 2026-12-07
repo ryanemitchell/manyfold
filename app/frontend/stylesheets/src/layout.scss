@@ -76,3 +76,42 @@ body {
 #search-palette-results {
 	min-height: 4rem;
 }
+
+// Mobile bottom navigation (shown below md via .d-md-none)
+.app-bottom-nav {
+	padding-bottom: env(safe-area-inset-bottom);
+
+	.app-bottom-nav-link {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.125rem;
+		width: 100%;
+		min-height: 44px; // touch target
+		min-width: 44px;
+		padding: 0.375rem 0.25rem;
+		border: 0;
+		background: none;
+		font-size: 0.75rem;
+		line-height: 1.1;
+		color: var(--bs-secondary-color);
+
+		.bi {
+			font-size: 1.25rem;
+		}
+
+		&.active,
+		&:hover,
+		&:focus-visible {
+			color: var(--bs-primary);
+		}
+	}
+}
+
+@include media-breakpoint-down(md) {
+	// Keep the fixed bottom nav from covering the end of the page.
+	body {
+		padding-bottom: calc(3.5rem + env(safe-area-inset-bottom));
+	}
+}
