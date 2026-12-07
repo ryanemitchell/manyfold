@@ -5,9 +5,11 @@ class Components::ModelCard < Components::Base
   include Phlex::Rails::Helpers::Sanitize
   include Phlex::Rails::Helpers::LinkTo
   include Phlex::Rails::Helpers::TurboStreamFrom
+  include Phlex::Rails::Helpers::NumberToHumanSize
 
   register_output_helper :server_indicator
   register_value_helper :policy
+  register_value_helper :license_label
 
   def initialize(model:)
     @model = model
@@ -23,8 +25,14 @@ class Components::ModelCard < Components::Base
       turbo_stream_from @model
       div class: "card preview-card" do
         div(class: "card-header position-absolute w-100 top-0 z-3 bg-body-secondary text-secondary-emphasis opacity-75") { server_indicator @model } if @model.remote?
-        PreviewFrame(object: @model)
-        div(class: "card-body") { info_row }
+        div class: "position-relative" do
+          PreviewFrame(object: @model)
+          quick_actions
+        end
+        div(class: "card-body") do
+          info_row
+          stats_row
+        end
         actions
       end
     end
@@ -93,6 +101,50 @@ class Components::ModelCard < Components::Base
     if (summary = @model.try(:caption) || @actor.extensions&.dig("summary"))
       span class: "card-subtitle text-muted" do
         sanitize summary.split("</p>", 2).first
+      end
+    end
+  end
+
+  def quick_actions
+    return if @model.remote?
+    div class: "card-quick-actions position-absolute bottom-0 start-0 end-0 p-2 d-flex gap-2 justify-content-end z-3" do
+      link_to model_path(@model), class: "btn btn-light btn-sm", "aria-label": translate("components.model_card.open_button.label", name: @model.name) do
+        Icon(icon: "box-arrow-up-right", role: "presentation")
+        whitespace
+        span { t("components.model_card.open_button.text") }
+      end
+      # The model page has no lists anchor, so this goes to the model page itself
+      link_to model_path(@model), class: "btn btn-light btn-sm", "aria-label": translate("components.model_card.lists_button.label", name: @model.name) do
+        Icon(icon: "list-ul", role: "presentation")
+        whitespace
+        span { t("components.model_card.lists_button.text") }
+      end
+    end
+  end
+
+  def stats_row
+    # Only use file data that has already been loaded (the model list preloads
+    # model_files), so rendering a card never triggers per-card queries
+    return if @model.remote? || !@model.model_files.loaded?
+    files = @model.model_files.reject { ModelFile::SPECIAL_FILES.include?(it.filename) }
+    license = @model.license.presence && license_label(@model.license)
+    div class: "card-stats d-flex flex-wrap align-items-center gap-3 mt-2 small text-body-secondary" do
+      span do
+        Icon(icon: "files", label: ModelFile.model_name.human(count: 100))
+        whitespace
+        span { files.size.to_s }
+      end
+      span do
+        Icon(icon: "hdd", label: translate("components.model_card.size"))
+        whitespace
+        span { number_to_human_size(files.sum { it.size.to_i }, precision: 2) }
+      end
+      if license
+        span(class: "badge text-bg-light border text-truncate", title: license) do
+          Icon(icon: "card-heading", label: Model.human_attribute_name(:license))
+          whitespace
+          plain license
+        end
       end
     end
   end

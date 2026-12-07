@@ -26,6 +26,27 @@ div.form-control.tag-container {
   background: none;
   justify-content: space-between;
 
+  .card-quick-actions {
+    opacity: 0;
+    transition: opacity .15s ease-in-out;
+  }
+
+  &:hover .card-quick-actions,
+  .card-quick-actions:focus-within {
+    opacity: 1;
+  }
+
+  @media (hover: none) {
+    .card-quick-actions {
+      opacity: 1;
+    }
+  }
+
+  .card-stats .badge {
+    max-width: 100%;
+    font-weight: normal;
+  }
+
   .image-preview {
     min-width: 100%;
   }

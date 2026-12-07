@@ -573,10 +573,14 @@ en:
       edit_button:
         label: Edit model %{name}
         text: Edit
+      lists_button:
+        label: Lists for model %{name}
+        text: Lists
       no_preview: No preview available
       open_button:
         label: Open model %{name}
         text: Open
+      size: Total file size
     new_comment_form:
       placeholder: Share your thoughts here...
       submit: Post
