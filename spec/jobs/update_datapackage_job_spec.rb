@@ -40,4 +40,36 @@ RSpec.describe UpdateDatapackageJob do
     described_class.perform_now(model.id)
     expect(datapackage_json["title"]).to eq "Changed"
   end
+
+  context "when the existing datapackage has x-* extension keys" do
+    before do
+      described_class.perform_now(model.id)
+      existing = model.datapackage_content.merge(
+        "x-model-importer" => {"source" => "makerworld", "profile" => {"walls" => 3}},
+        "title" => "Stale title",
+        "unknown" => "dropped"
+      )
+      model.datapackage.update!(attachment: ModelFileUploader.upload(StringIO.new(existing.to_json), :cache))
+      described_class.perform_now(model.id)
+    end
+
+    it "preserves x-* keys unchanged" do
+      expect(datapackage_json["x-model-importer"]).to eq({"source" => "makerworld", "profile" => {"walls" => 3}})
+    end
+
+    it "lets serializer-owned keys win" do
+      expect(datapackage_json["title"]).to eq model.name
+    end
+
+    it "drops other unknown keys" do
+      expect(datapackage_json).not_to have_key("unknown")
+    end
+  end
+
+  it "still writes the datapackage if the existing file is malformed" do
+    described_class.perform_now(model.id)
+    model.datapackage.update!(attachment: ModelFileUploader.upload(StringIO.new("{not json"), :cache))
+    described_class.perform_now(model.id)
+    expect(datapackage_json["title"]).to eq model.name
+  end
 end
