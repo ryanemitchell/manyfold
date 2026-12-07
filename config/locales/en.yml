@@ -1193,6 +1193,10 @@ en:
     update:
       success: Printer created successfully
   renderer:
+    controls:
+      auto_rotate: Auto-rotate
+      bed_grid: Print bed grid
+      bed_size: Bed size
     errors:
       load: Load Error
     load: Load

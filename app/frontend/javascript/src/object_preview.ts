@@ -10,9 +10,14 @@ export class ObjectPreview {
   observer: IntersectionObserver | null
   loading: boolean = false
   worker: Worker
+  viewerControls: HTMLElement | null
+  bedGrid: boolean = false
+  bedSize: number = 256
+  autoRotate: boolean = false
 
   constructor (canvas) {
     this.canvas = canvas
+    this.viewerControls = this.canvas.parentElement?.querySelector('[data-viewer-controls]') ?? null
     this.progressBar = this.canvas.parentElement?.getElementsByClassName('progress-bar')[0] as HTMLDivElement
     this.progressLabel = this.canvas.parentElement?.getElementsByClassName('progress-label')[0] as HTMLSpanElement
   }
@@ -45,6 +50,39 @@ export class ObjectPreview {
     // Monitor load button click
     const loadButton = this.canvas.parentElement?.getElementsByClassName('object-preview-progress')[0] as HTMLDivElement
     loadButton.addEventListener('click', this.load.bind(this))
+    this.setupViewerControls()
+  }
+
+  setupViewerControls (): void {
+    if (this.viewerControls == null) { return }
+    const gridButton = this.viewerControls.querySelector('[data-viewer-action="grid"]')
+    const sizeSelect = this.viewerControls.querySelector('[data-viewer-action="bed_size"]') as HTMLSelectElement | null
+    const rotateButton = this.viewerControls.querySelector('[data-viewer-action="rotate"]')
+    if (sizeSelect != null) {
+      this.bedSize = parseInt(sizeSelect.value, 10) || this.bedSize
+    }
+    if (gridButton != null) {
+      gridButton.addEventListener('click', () => {
+        this.bedGrid = !this.bedGrid
+        gridButton.setAttribute('aria-pressed', this.bedGrid.toString())
+        gridButton.classList.toggle('active', this.bedGrid)
+        void this.renderer?.setBedGrid(this.bedGrid, this.bedSize)
+      })
+    }
+    if (sizeSelect != null) {
+      sizeSelect.addEventListener('change', () => {
+        this.bedSize = parseInt(sizeSelect.value, 10) || 256
+        if (this.bedGrid) { void this.renderer?.setBedGrid(true, this.bedSize) }
+      })
+    }
+    if (rotateButton != null) {
+      rotateButton.addEventListener('click', () => {
+        this.autoRotate = !this.autoRotate
+        rotateButton.setAttribute('aria-pressed', this.autoRotate.toString())
+        rotateButton.classList.toggle('active', this.autoRotate)
+        void this.renderer?.setAutoRotate(this.autoRotate)
+      })
+    }
   }
 
   disconnect (): void {
@@ -117,6 +155,11 @@ export class ObjectPreview {
     this.progressBar = null
     this.progressLabel = null
     this.captureMouse()
+    if (this.viewerControls != null) {
+      this.viewerControls.hidden = false
+      if (this.bedGrid) { void this.renderer?.setBedGrid(true, this.bedSize) }
+      if (this.autoRotate) { void this.renderer?.setAutoRotate(true) }
+    }
   }
 
   onLoadError (): void {

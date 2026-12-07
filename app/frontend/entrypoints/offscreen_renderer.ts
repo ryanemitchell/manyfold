@@ -47,6 +47,8 @@ export class OffscreenRenderer {
   camera: THREE.PerspectiveCamera
   controls: OrbitControls
   gridHelper: THREE.GridHelper
+  bedGrid: THREE.GridHelper | null = null
+  cameraOffsetBeforeBed: THREE.Vector3 | null = null
   ready: boolean = false
 
   cbLoadComplete: any = null
@@ -259,6 +261,51 @@ export class OffscreenRenderer {
 
     // Report load complete
     this.cbLoadComplete()
+  }
+
+  // Print-bed grid, sized in mm (model files are in mm and the scene is not
+  // rescaled except for LDraw). The model already sits on y=0.
+  setBedGrid (visible: boolean, sizeMm: number): void {
+    if (this.bedGrid !== null) {
+      this.scene.remove(this.bedGrid)
+      this.bedGrid.dispose()
+      this.bedGrid = null
+    }
+    if (visible && sizeMm > 0) {
+      let divisions = Math.round(sizeMm / 10)
+      if (sizeMm % 10 !== 0 && sizeMm % 16 === 0) { divisions = sizeMm / 16 }
+      this.bedGrid = new THREE.GridHelper(sizeMm, divisions, 0xff8800, 0x888888)
+      this.bedGrid.position.y = -0.05 // avoid z-fighting with the settings grid
+      this.scene.add(this.bedGrid)
+      this.fitCameraToBed(sizeMm)
+    } else if (this.cameraOffsetBeforeBed !== null) {
+      this.camera.position.copy(this.controls.target).add(this.cameraOffsetBeforeBed)
+      this.cameraOffsetBeforeBed = null
+    }
+    this.controls.update()
+    this.render()
+  }
+
+  // Pull the camera back far enough to see the whole bed; remember where it
+  // was so hiding the bed restores the original framing.
+  fitCameraToBed (sizeMm: number): void {
+    const offset = this.camera.position.clone().sub(this.controls.target)
+    if (this.cameraOffsetBeforeBed === null) {
+      this.cameraOffsetBeforeBed = offset.clone()
+    }
+    const needed = sizeMm * 1.3
+    if (offset.length() < needed) {
+      offset.setLength(needed)
+      this.camera.position.copy(this.controls.target).add(offset)
+    }
+  }
+
+  // Slow turntable using OrbitControls' built-in auto-rotate. The render loop
+  // keeps itself going via the controls' change events while rotating.
+  setAutoRotate (enabled: boolean): void {
+    this.controls.autoRotate = enabled
+    this.controls.autoRotateSpeed = 1.0 // ~60s per orbit
+    this.render()
   }
 
   onLoadError (e): void {

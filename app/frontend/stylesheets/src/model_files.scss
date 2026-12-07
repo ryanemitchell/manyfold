@@ -21,6 +21,17 @@
 
 }
 
+.viewer-controls {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+  z-index: 3;
+
+  &[hidden] {
+    display: none;
+  }
+}
+
 .preview-card {
   overflow: hidden;
 }

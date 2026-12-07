@@ -6,6 +6,9 @@ module Components::Renderers
 
     register_value_helper :vite_asset_url
 
+    BED_SIZES = [220, 256, 350].freeze
+    DEFAULT_BED_SIZE = 256
+
     def self.supports?(file)
       FileHandlers::Three.can_load? file&.mime_type
     end
@@ -52,6 +55,32 @@ module Components::Renderers
             whitespace
             span { "(#{number_to_human_size @file.size, precision: 2})" }
           end
+        end
+        viewer_controls if @derivative.nil?
+      end
+    end
+
+    private
+
+    # Overlay shown on the full viewer only (not card previews); revealed by
+    # ObjectPreview once the model has loaded.
+    def viewer_controls
+      div class: "viewer-controls position-absolute top-0 end-0 m-2", hidden: true, data: {viewer_controls: ""} do
+        button type: "button", class: "btn btn-sm btn-secondary", aria_pressed: "false",
+          title: t("renderer.controls.bed_grid"), data: {viewer_action: "grid"} do
+          Icon icon: "grid-3x3", role: "presentation"
+          span(class: "visually-hidden") { t("renderer.controls.bed_grid") }
+        end
+        select class: "form-select form-select-sm w-auto", aria_label: t("renderer.controls.bed_size"),
+          title: t("renderer.controls.bed_size"), data: {viewer_action: "bed_size"} do
+          BED_SIZES.each do |size|
+            option(value: size, selected: size == DEFAULT_BED_SIZE) { "#{size} mm" }
+          end
+        end
+        button type: "button", class: "btn btn-sm btn-secondary", aria_pressed: "false",
+          title: t("renderer.controls.auto_rotate"), data: {viewer_action: "rotate"} do
+          Icon icon: "arrow-repeat", role: "presentation"
+          span(class: "visually-hidden") { t("renderer.controls.auto_rotate") }
         end
       end
     end
