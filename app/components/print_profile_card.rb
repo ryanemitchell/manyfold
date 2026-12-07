@@ -61,6 +61,6 @@ class Components::PrintProfileCard < Components::Base
     return nil unless seconds.is_a?(Integer) && seconds > 0
     hours, rem = seconds.divmod(3600)
     minutes = rem / 60
-    (hours > 0) ? format("%dh %02dm", hours, minutes) : format("%dm", [minutes, 1].max)
+    (hours > 0) ? "#{hours}h #{minutes.to_s.rjust(2, "0")}m" : "#{[minutes, 1].max}m"
   end
 end
