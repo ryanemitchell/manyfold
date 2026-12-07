@@ -20,25 +20,30 @@
     <div style="background:#7a1f1f;color:#fff;text-align:center;padding:4px 8px;font-size:0.85rem;">DEV FORK — ryanemitchell/manyfold — not production</div>
     <%= skip_link "content", t(".skip_to_content") %>
     <%= render "application/navbar" %>
-    <main class="container-fluid" id="content">
-      <div id="alerts" aria-live="polite">
-        <% if notice %>
-          <p class="alert alert-info">
-            <%= Icon icon: "info-circle-fill", label: t(".alert.info") %>
-            <%= notice %>
-          </p>
-        <% end %>
-        <% if alert %>
-          <p class="alert alert-danger">
-            <%= Icon icon: "x-octagon-fill", label: t(".alert.danger") %>
-            <%= alert %>
-          </p>
-        <% end %>
+    <div class="app-shell d-flex" id="app-shell">
+      <%= render "application/sidebar" %>
+      <div class="app-main d-flex flex-column flex-grow-1">
+        <main class="container-fluid" id="content">
+          <div id="alerts" aria-live="polite">
+            <% if notice %>
+              <p class="alert alert-info">
+                <%= Icon icon: "info-circle-fill", label: t(".alert.info") %>
+                <%= notice %>
+              </p>
+            <% end %>
+            <% if alert %>
+              <p class="alert alert-danger">
+                <%= Icon icon: "x-octagon-fill", label: t(".alert.danger") %>
+                <%= alert %>
+              </p>
+            <% end %>
+          </div>
+          <div>
+            <%= yield %>
+          </div>
+        </main>
+        <%= render "application/footer" %>
       </div>
-      <div>
-        <%= yield %>
-      </div>
-    </main>
-    <%= render "application/footer" %>
+    </div>
   </body>
 </html>

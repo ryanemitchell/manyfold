@@ -28,3 +28,42 @@ body {
 #content {
 	flex: 1 0 auto;
 }
+
+// App shell: optional left sidebar + main column (header and footer outside
+// the sidebar). The shell takes the body's spare height so the footer still
+// sits at the bottom of the viewport.
+.app-shell {
+	flex: 1 0 auto;
+}
+
+.app-main {
+	min-width: 0; // let wide content (tables, grids) shrink instead of overflowing
+}
+
+// Section sidebar: Bootstrap .offcanvas-lg, so below lg it is an offcanvas
+// drawer and at lg+ it renders inline as a column.
+.app-sidebar {
+	--bs-offcanvas-width: 18rem;
+
+	.nav-link {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+}
+
+@include media-breakpoint-up(lg) {
+	.app-sidebar {
+		flex: 0 0 14rem;
+		width: 14rem;
+		border-right: var(--bs-border-width) solid var(--bs-border-color);
+
+		.offcanvas-body {
+			position: sticky;
+			top: 0;
+			max-height: 100vh;
+			overflow-y: auto;
+			padding: 0.75rem 0.5rem;
+		}
+	}
+}

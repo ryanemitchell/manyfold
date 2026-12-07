@@ -485,6 +485,8 @@ en:
       social: Social
       upload: Upload models
     search_error: Error in search syntax. Please check and try again!
+    sidebar:
+      close: Close navigation
     tag_list:
       unrelated_tag_count:
         one: "%{count} unrelated tag hidden"
