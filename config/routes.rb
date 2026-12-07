@@ -115,6 +115,7 @@ Rails.application.routes.draw do
   authenticate :user do
     get "/welcome", to: "home#welcome", as: :welcome
     resources :lists
+    resources :filaments, only: [:index]
     resources :imports, only: [:new, :create]
     resources :scans, only: [:create]
   end

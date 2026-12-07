@@ -497,6 +497,7 @@ en:
       title: Quick search
     sidebar:
       close: Close navigation
+      filaments: Filaments
     tag_list:
       unrelated_tag_count:
         one: "%{count} unrelated tag hidden"
@@ -1239,6 +1240,24 @@ en:
       create:
         altcha_failed: ALTCHA verification failed
   views:
+    filaments:
+      index:
+        bed_temp: "Bed %{temp}°C"
+        description: Filament profiles and spool stock, read live from Spoolman.
+        empty: Spoolman has no filaments yet.
+        grams: "%{weight} g"
+        kilograms: "%{weight} kg"
+        material: Material
+        name: Name
+        not_configured: Filaments are not configured. Set SPOOLMAN_URL to the address of a Spoolman server to show them here.
+        nozzle_temp: "Nozzle %{temp}°C"
+        remaining: Remaining
+        spools: Active spools
+        temperatures: Temperatures
+        title: Filaments
+        unnamed: Unnamed filament
+        unreachable: Spoolman unreachable. Filament data could not be loaded; try again shortly.
+        vendor: Vendor
     groups:
       edit:
         title: Edit
