@@ -113,10 +113,16 @@ en:
         with: Merge with
       model_details: Model Details
       preview: This is just a preview of the complete model, which contains %{count} more files. Contact the model owner to get full access.
+      printed:
+        mark: Mark as printed
+        unmark: Printed %{date} — unmark
       rescan: Rescan files
       search: Search the Internet for models with this name
       submit: Upload Files
       upload_card:
         heading: Upload
+    toggle_printed:
+      marked: Model marked as printed.
+      unmarked: Model no longer marked as printed.
     update:
       success: Model details saved.

@@ -149,6 +149,12 @@ class Components::ModelCard < Components::Base
     end
   end
 
+  def printed_badge
+    return unless @model.printed?
+    whitespace
+    span(class: "badge text-bg-success", title: I18n.l(@model.printed_at.to_date)) { t("components.model_card.printed") }
+  end
+
   def info_row
     div class: "row" do
       div class: "col" do
@@ -172,6 +178,7 @@ class Components::ModelCard < Components::Base
           LikeButton(thing: @model, small: true)
           whitespace
           StatusBadges model: @model
+          printed_badge
         end
         div class: "col col-auto" do
           BurgerMenu(small: true) do

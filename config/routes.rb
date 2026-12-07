@@ -57,6 +57,7 @@ Rails.application.routes.draw do
     concerns :linkable
     member do
       post "scan"
+      post "toggle_printed"
     end
     collection do
       post "merge"

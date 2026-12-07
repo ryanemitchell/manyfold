@@ -169,6 +169,15 @@ class ModelsController < ApplicationController
     redirect_to @model, notice: t(".success")
   end
 
+  def toggle_printed
+    # update_columns so a personal status flag doesn't trigger file moves,
+    # download regeneration or federation activity
+    @model.update_columns(printed_at: @model.printed? ? nil : Time.current) # rubocop:disable Rails/SkipsModelValidations
+    # i18n-tasks-use t("models.toggle_printed.marked")
+    # i18n-tasks-use t("models.toggle_printed.unmarked")
+    redirect_to @model, notice: t(@model.printed? ? ".marked" : ".unmarked")
+  end
+
   def bulk_edit
     authorize Model
     @models = @filter.models(policy_scope(Model, policy_scope_class: ApplicationPolicy::UpdateScope)).includes(:collections, :creator)

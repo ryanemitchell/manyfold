@@ -580,6 +580,7 @@ en:
       open_button:
         label: Open model %{name}
         text: Open
+      printed: Printed
       size: Total file size
     new_comment_form:
       placeholder: Share your thoughts here...

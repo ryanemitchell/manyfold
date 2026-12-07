@@ -598,6 +598,24 @@ RSpec.describe "Models", :after_first_run do
         end
       end
 
+      describe "POST /models/:id/toggle_printed" do
+        let(:model) { library.models.first }
+
+        it "marks an unprinted model as printed", :as_moderator do
+          expect { post "/models/#{model.to_param}/toggle_printed" }.to change { model.reload.printed? }.from(false).to(true)
+        end
+
+        it "unmarks a printed model", :as_moderator do
+          model.update_columns(printed_at: 1.day.ago) # rubocop:disable Rails/SkipsModelValidations
+          expect { post "/models/#{model.to_param}/toggle_printed" }.to change { model.reload.printed? }.from(true).to(false)
+        end
+
+        it "redirects back to model page", :as_moderator do
+          post "/models/#{model.to_param}/toggle_printed"
+          expect(response).to redirect_to("/models/#{model.public_id}")
+        end
+      end
+
       describe "GET /models/new" do
         before { get "/models/new" }
 

@@ -98,6 +98,10 @@ class Model < ApplicationRecord
   end
   memo_wise :parents
 
+  def printed?
+    printed_at.present?
+  end
+
   def was_changed?
     !previous_changes.empty?
   end

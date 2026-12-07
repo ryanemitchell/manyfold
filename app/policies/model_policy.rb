@@ -36,6 +36,10 @@ class ModelPolicy < ApplicationPolicy
     update?
   end
 
+  def toggle_printed?
+    update?
+  end
+
   def organize?
     edit?
   end
