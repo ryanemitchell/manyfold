@@ -10,6 +10,7 @@ import CarouselController from './carousel_controller'
 import CocoonedController from './cocooned_controller'
 import CollectionInputController from './collection_input_controller'
 import CopyTextController from './copy_text_controller'
+import DensityController from './density_controller'
 import EditableController from './editable_controller'
 import F3dRendererController from './f3d_renderer_controller'
 import I18nController from './i18n_controller'
@@ -32,6 +33,7 @@ application.register('carousel', CarouselController)
 application.register('cocooned', CocoonedController)
 application.register('collection-input', CollectionInputController)
 application.register('copy-text', CopyTextController)
+application.register('density', DensityController)
 application.register('editable', EditableController)
 application.register('f3d-renderer', F3dRendererController)
 application.register('i18n', I18nController)

@@ -119,6 +119,67 @@ div.form-control.tag-container {
   }
 }
 
+// Compact density for model grids (toggled client-side by density_controller,
+// class on <body>). Default/comfortable is unchanged.
+.density-compact .models-grid {
+  --bs-gutter-x: 0.75rem;
+
+  > .col {
+    margin-bottom: 0.75rem !important; // overrides the card's mb-3 utility
+  }
+
+  @include media-breakpoint-up(xl) {
+    > * {
+      flex: 0 0 auto;
+      width: 25%;
+    }
+  }
+
+  @include media-breakpoint-up(xxl) {
+    > * {
+      width: 20%;
+    }
+  }
+
+  .preview-card {
+    min-height: 0;
+
+    // Shorter preview area: 4:3 instead of square
+    .card-img-top-background,
+    .image-preview,
+    .square-area,
+    .object-preview,
+    .preview-empty,
+    iframe {
+      aspect-ratio: 4 / 3;
+    }
+
+    .image-preview {
+      height: auto;
+    }
+
+    > .position-relative {
+      overflow: hidden;
+    }
+
+    .card-body {
+      padding: 0.5rem 0.625rem;
+      gap: 0.25rem;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+    }
+
+    // Keep the stats row readable: same text size, tighter spacing
+    .card-stats {
+      column-gap: 0.75rem !important;
+      row-gap: 0.25rem !important;
+      margin-top: 0.25rem !important;
+    }
+  }
+}
+
 .carousel-inner {
 
   /* CSS hexagon background by Temani Afif: https://css-pattern.com/ */

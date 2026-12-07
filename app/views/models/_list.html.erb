@@ -18,10 +18,18 @@
           <%= pagination %>
         </div>
         <div class="col col-auto">
+          <button type="button" class="btn btn-sm" aria-pressed="false"
+                  data-controller="density" data-action="density#toggle"
+                  data-density-compact-label-value="<%= t(".density.compact") %>"
+                  data-density-comfortable-label-value="<%= t(".density.comfortable") %>"
+                  title="<%= t(".density.title") %>">
+            <i class="bi bi-grid" role="presentation" data-density-target="icon"></i>
+            <span data-density-target="label"><%= t(".density.comfortable") %></span>
+          </button>
           <%= SortMenu(filter: @filter) %>
         </div>
       </div>
-      <div class="row row-cols-2 row-cols-lg-3 mb-4">
+      <div class="models-grid row row-cols-2 row-cols-lg-3 mb-4">
         <%= render_component_collection Components::ModelCard, :model, @models %>
       </div>
       <%= pagination %>

@@ -51,6 +51,10 @@ en:
       edit: Edit Model
     list:
       bulk_edit: Edit All Models
+      density:
+        comfortable: Comfortable
+        compact: Compact
+        title: Toggle grid density
       no_results_html: Sorry, we couldn't find anything to show you! Try changing your filters or search terms, or uploading some models.
       no_results_signed_out_html: Sorry, we couldn't find anything to show you! There might be more to see if you <a href="%{link}">sign in</a>.
       search:
